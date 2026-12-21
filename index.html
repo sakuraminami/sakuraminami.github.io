@@ -23,6 +23,20 @@ a.card small,.note small{display:block;font-weight:400;color:#e8c7da;margin-top:
 .note{opacity:.85}
 .petal{position:fixed;top:-24px;z-index:1;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+.live{margin:10px 0;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,158,199,.35);border-radius:16px;overflow:hidden}
+.live summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.live summary::-webkit-details-marker{display:none}
+.live summary small{display:block;font-weight:400;color:#e8c7da;margin-top:3px;font-size:13px}
+.live .chev{margin-left:auto;color:#ff9ec7;transition:transform .2s}
+.live[open ] .chev{transform:rotate(180deg)}
+.live .dot{width:10px;height:10px;border-radius:50%;background:#ff2e63;box-shadow:0 0 0 0 rgba(255,46,99,.7);animation:pulse 1.6s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,46,99,0)}100%{box-shadow:0 0 0 0 rgba(255,46,99,0)}}
+.live .frame{aspect-ratio:16/9;background:#160a1e}
+.live iframe{width:100%;height:100%;border:0;display:block}
+.live .openlive{display:block;text-align:center;padding:12px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,158,199,.22)}
+.tiktok-preview{aspect-ratio:16/9;background:linear-gradient(rgba(20,5,30,.25),rgba(20,5,30,.72)),url('assets/profile.jpg') center 28%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tiktok-preview b{background:#ff2e63;border-radius:6px;padding:3px 10px;letter-spacing:.12em}
+.tiktok-preview span{color:#ffe3f0;font-size:14px}
 footer{color:#c9a3bd;font-size:13px;margin-top:36px}
 </style>
 </head>
@@ -50,8 +64,16 @@ footer{color:#c9a3bd;font-size:13px;margin-top:36px}
 <a class="card" href="https://www.instagram.com/saku_ph.minami" target="_blank" rel="noopener">Instagram PH<small>@saku_ph.minami</small></a>
 
 <h2>In diretta</h2>
-<a class="card" href="https://m.twitch.tv/sakura_minami06/home" target="_blank" rel="noopener">Twitch Live<small>sakura_minami06</small></a>
-<a class="card" href="https://www.tiktok.com/@sakura_minami06/live" target="_blank" rel="noopener">TikTok Live<small>@sakura_minami06</small></a>
+<details class="live" id="twitch-live">
+<summary><span class="dot"></span><span>Twitch Live<small>sakura_minami06 · tocca per vedere un pezzetto della live</small></span><span class="chev">⌄</span></summary>
+<div class="frame"><iframe id="twitch-frame" title="Live Twitch di Sakura Minami" allowfullscreen></iframe></div>
+<a class="openlive" href="https://m.twitch.tv/sakura_minami06/home" target="_blank" rel="noopener">Apri su Twitch ↗</a>
+</details>
+<details class="live">
+<summary><span class="dot"></span><span>TikTok Live<small>@sakura_minami06 · tocca per aprire l'anteprima</small></span><span class="chev">⌄</span></summary>
+<div class="tiktok-preview"><b>LIVE</b><span>@sakura_minami06</span></div>
+<a class="openlive" href="https://www.tiktok.com/@sakura_minami06/live" target="_blank" rel="noopener">Guarda la live su TikTok ↗</a>
+</details>
 
 <h2>Referral links</h2>
 <a class="card" href="https://shopmy.us/join/sakuraminami" target="_blank" rel="noopener">ShopMy<small>shopmy.us/join/sakuraminami</small></a>
@@ -78,6 +100,8 @@ function petal(){
   document.body.appendChild(p);setTimeout(()=>p.remove(),13000);
 }
 setInterval(petal,1400);petal();petal();
+const tw=document.getElementById('twitch-live');
+tw.addEventListener('toggle',()=>{const f=document.getElementById('twitch-frame');if(tw.open&&!f.src)f.src='https://player.twitch.tv/?channel=sakura_minami06&parent=sakuraminami.github.io&muted=true';});
 document.getElementById('photo').addEventListener('click',()=>{for(let i=0;i<28;i++)setTimeout(petal,i*70);});
 </script>
 </body>
